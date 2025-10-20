@@ -19,7 +19,9 @@ export default function SignUp() {
   const searchBy = useSearchParams().get('by')
   const router = useRouter()
   const patheName = usePathname()
-  const  [errorMessage, setErrorMessage]  = useState('')
+  const [errorMessage, setErrorMessage] = useState('')
+
+  console.log(patheName, searchBy, 'XXXXXXXXXXXXX');
 
   const shema = searchBy
     ? searchBy === 'phone' ? z.object({
@@ -41,7 +43,7 @@ export default function SignUp() {
     resolver: zodResolver(shema),
   })
 
-  const URL = searchBy === 'login'? `${baseUrl}/auth/signUp` : `${baseUrl}/auth/otp-send`;
+  const URL = searchBy === 'login' ? `${baseUrl}/auth/signUp` : `${baseUrl}/auth/otp-send`;
   const onSubmit: SubmitHandler<TypeFormData> = async (data) => {
     try {
       const res = await fetch(URL, {
@@ -80,8 +82,8 @@ export default function SignUp() {
       <div className="flex justify-center items-center w-full h-192 bg-[url('/main-bg.jpg')]  " >
         <div className=" w-[480px] h-[588px] bg-[#141414] rounded-[20px] flex flex-col p-8  relative  " >
           <h3 className=" text-[#FFFFFF] text-[40px] font-extrabold text-center tracking-wider pb-4 " >Реєстрація</h3>
-          <div className=" h-12 w-[400px] flex first: rounded-r-2xl last: rounded-l-2xl overflow-hidden mb-12 " >
-            <Link  href={{ pathname: '/sign-up', query: queryByLogin }} className={queryByLogin.by === searchBy || searchBy === null ? linkActiveStyle : linkStyle} >За логіном</Link>
+          <div className=" h-12 w-[416px] flex first: rounded-r-2xl last: rounded-l-2xl overflow-hidden mb-12 " >
+            <Link href={{ pathname: '/sign-up', query: queryByLogin }} className={queryByLogin.by === searchBy || searchBy === null ? linkActiveStyle : linkStyle} >За логіном</Link>
             <Link href={{ pathname: '/sign-up', query: queryByPhone }} className={queryByPhone.by === searchBy ? linkActiveStyle : linkStyle} >За телефоном</Link>
           </div>
           <form onSubmit={handleSubmit(onSubmit)} className=" flex flex-col items-center " >
@@ -92,7 +94,7 @@ export default function SignUp() {
               </>
               : <>
                 <input {...register("name")} className={inputStyle} placeholder="Ім'я" name="name" />
-                {'name' in errors && errors.name ? <div className=' h-9 text-[#FEC432] text-base '>{errors.name.message}</div> : <div className='h-9'></div>}
+                {'name' in errors && errors.name ? <div className=' h-9 text-[#FEC432] text-base'>{errors.name.message}</div> : <div className='h-9'></div>}
                 <input {...register("email")} className={inputStyle} placeholder="Електронна пошта" name="email" />
                 {'email' in errors && errors.email ? <div className=' h-9 text-[#FEC432] text-base '>{errors.email.message}</div> : <div className='h-9'></div>}
                 <input {...register("password")} className={inputStyle} placeholder="Пароль" name="password" />
@@ -101,7 +103,7 @@ export default function SignUp() {
             }
             <MyButton text="Відправити" size="229px" type="submit" className=" absolute bottom-10 " />
           </form>
-                {searchBy === 'login' || patheName === '/sign-up' && <p className=" text-base absolute bottom-[100px] right-30 " >Маєте обліковий запис? <Link className="text-[#F2890F] font-bold" href="/sign-in?by=login">Увійти</Link></p>}
+          <p className=" text-base absolute bottom-[100px] right-[122px]" >Маєте обліковий запис? <Link className="text-[#F2890F] font-bold" href="/sign-in?by=login">Увійти</Link></p>
         </div>
       </div>
       {errorMessage && <ErrorPopup setState={setErrorMessage} message={errorMessage} />}

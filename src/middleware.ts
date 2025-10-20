@@ -6,17 +6,19 @@ export async function middleware(request: NextRequest) {
   const isAuthorizedUser = coocies.has("access_token");
   const lastPageUrl = request.headers.get("referer");
 
-  const authPages = ["/sign-up", "/sign-in"];
+  const authRegisterRoutes = ["/sign-up", "/sign-in"];
+  const pudlicRoutes = ["/contacts"];  
+  const protectRoutes = ["/quests","/tiro","/reviews","/promotions",] //-?
 
-  if (!isAuthorizedUser && authPages.includes(url.pathname)) {
+   if ( pudlicRoutes.includes(url.pathname)) {
     return NextResponse.next();
   }
 
   if (!isAuthorizedUser) {
-    return NextResponse.redirect(new URL("/sign-up", url));
+   return authRegisterRoutes.includes(url.pathname)? NextResponse.next() : NextResponse.redirect(new URL("/sign-in", url));
   }
 
-  if (authPages.includes(url.pathname) && isAuthorizedUser) {
+  if (authRegisterRoutes.includes(url.pathname) && isAuthorizedUser) {
     return NextResponse.redirect(lastPageUrl || new URL("/quests", url));
   }
   return NextResponse.next();

@@ -3,13 +3,14 @@
 
 import MyButton from "@/components/MyButton";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
 import { SubmitHandler, useForm } from "react-hook-form";
 import z from "zod";
 import Cookies from "js-cookie"
 import ErrorPopup from "@/components/ErrorPopup";
 import { useState } from "react";
+import Link from "next/link";
 
 const baseUrl = process.env.NEXT_PUBLIC_API_URL;
 
@@ -17,7 +18,9 @@ export default function SignIn() {
 
   const searchBy = useSearchParams().get('by');
   const router = useRouter();
+  const patheName = usePathname()
   const [errorMessage, setErrorMessage] = useState('');
+
 
   const shema =
     searchBy === "phone"
@@ -66,7 +69,7 @@ export default function SignIn() {
       Cookies.set('access_token', result.token)
       reset()
       setErrorMessage('')
-      console.log('OK'); //clean
+      router.push("/quests")
     } catch (error) {
       if (error instanceof Error) {
         setErrorMessage(error.message)
@@ -98,6 +101,7 @@ export default function SignIn() {
               }
               <MyButton text="Відправити" size="229px" type="submit" className=" absolute bottom-10 " />
             </form>
+            <p className=" text-base absolute bottom-[100px] mx-auto " >Не маєте облікового запису? <Link className="text-[#F2890F] font-bold" href="/sign-up?by=login">Зареєструватися</Link></p>
           </div>
         </div>
       </div>
