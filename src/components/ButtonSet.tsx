@@ -1,31 +1,40 @@
 'use client'
 
-import { useState } from "react";
+import { IGenre } from "@/app/quests/page";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+
 
 
 interface IBtnSet {
-  btnList: string[];
+  btnList: IGenre[];
 }
 
 export default function ButtonSet(props: IBtnSet): React.ReactElement {
-  const { btnList } = props
 
-  const [isActive, setActive] = useState(false)
+  const { btnList } = props;
+  const searchParams = useSearchParams();
+  const activeGenreId = searchParams.get('genreId');
 
-  const getGenre = (e: React.MouseEvent<HTMLButtonElement>, item: string) => {
-    const btnText = e.currentTarget.innerText;
-    if(btnText === item) {
+  const btnItem = btnList.map((item, index) => {
+    const URL = (item.name !== "Всі ігри") ? `/quests/?genreId=${item.id}` : `/quests`;
 
-    }
-  }
+    const isActive =
+      item.name === "Всі ігри"
+        ? !activeGenreId
+        : activeGenreId === String(item.id);
 
-  const btnItem = btnList.map((item, index) => (
-    <li className="border-2 border-[#615E5C] border-r-1 first:rounded-l-3xl last:rounded-r-3xl last:border-r-2 overflow-hidden"
-      key={index}><button onClick={(e) => getGenre(e,item)}  className="bg-[#D9D9D91A] text-[#E5E5E5] focus:bg-[#FEC432] px-7 py-2.5">{item}</button ></li>
-  ))
+
+    return <li className=" inset-shadow-sm border-2 border-r-1 border-[#615E5C] first:rounded-l-3xl last:rounded-r-3xl last:border-r-2 overflow-hidden h-9 "
+      key={index}><Link href={URL} className={
+        isActive 
+        ? " bg-[#FEC432] text-[#514321] px-7 h-9 flex items-center tracking-wider " 
+        : " bg-[#D9D9D91A] text-[#E5E5E5] px-7 h-9 flex items-center tracking-wider"
+      }>{item.name}</Link ></li>
+  })
   return (
     <ul className="flex mb-15 ">
       {btnItem}
     </ul>
-  )
-}
+  );
+};

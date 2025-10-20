@@ -5,10 +5,10 @@ import YouTubeIcin from './icons/YouTubeIcin'
 
 export default function Footer() {
   return (
-    <div className='absolute bottom-8 flex gap-4.5 left-8 '>
+    <footer className='absolute bottom-8 flex gap-4.5 left-8 '>
       <InstaIcon/>
       <TwiterIcon/>
       <YouTubeIcin/>
-    </div>
+    </footer>
   )
 }

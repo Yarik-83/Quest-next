@@ -14,7 +14,7 @@ export default function NavList({ list }: NavListProps) {
 
   return (
 
-    <ul className="flex justify-between gap-12.5">
+    <ul className="flex justify-between gap-12.5 relative left-10">
       {list.map((item, index) => {
         const isActive = item.href === path
        

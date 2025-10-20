@@ -7,10 +7,7 @@ interface WrapProps {
   quests: IQuest[]
 }
 
-
-
 export default function CardWrapper({ quests }: WrapProps): JSX.Element {
-
 
   return (
     <div className=" flex flex-wrap gap-y-5 gap-x-6 w-full " >

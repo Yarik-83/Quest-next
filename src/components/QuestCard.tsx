@@ -5,12 +5,12 @@ import PlayersIcon from "./icons/PlayersIcon";
 import DividerIcon from "./icons/DividerIcon";
 import PuzzleIcons from "./icons/PuzzleIcons";
 import Link from "next/link";
+const baseUrl = process.env.NEXT_PUBLIC_API_URL
 
 
 type TypeProps = {
   quest: IQuest;
 }
-
 
 export default function QuestCard(props: TypeProps) {
   const { quest } = props
@@ -26,14 +26,14 @@ export default function QuestCard(props: TypeProps) {
       height: '232px',
       position: 'relative',
       borderRadius: '16px',
-    }} href={''} >
+    }} href={`/quests/${quest.id}`} >
       <div className="absolute right-8 bottom-4 flex flex-col items-end ">
         <h4 className=" text-2xl font-bold text-[#FFFFFF] pb-4 " > {subTitle} </h4>
         <div className=" flex gap-2.5 ">
-          <PlayersIcon />
+          <PlayersIcon color="#E5E5E5" />
           <span> {quest.people} </span>
-          <DividerIcon />
-          <PuzzleIcons />
+          <DividerIcon color="#E5E5E5" />
+          <PuzzleIcons color="#E5E5E5" />
           <span> {quest.level} </span>
         </div>
       </div>

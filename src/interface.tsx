@@ -14,3 +14,11 @@ export interface INavLik {
   lable: string;
   href: string;
 }
+
+export interface IMainStore {
+  isShowPopup: boolean,
+  errorMessage: string,
+
+  setShowPopup: (flag:boolean)=> void,
+  setErrorMessage: (mes: string) => void,
+}

@@ -2,10 +2,10 @@
 export const siteComfig = {
 
   navList :[
-    { lable: 'Ігри', href: '/' },
-    { lable: 'Новачкам', href: '/any' },
-    { lable: 'Відгуки', href: '/bany' },
-    { lable: 'Акції', href: '/ricki' },
+    { lable: 'Ігри', href: '/quests' },
+    { lable: 'Новачкам', href: 'sany' },
+    { lable: 'Відгуки', href: 'many' },
+    { lable: 'Акції', href: 'bany' },
     { lable: 'Контакти', href: '/contacts' },
   ],
   
